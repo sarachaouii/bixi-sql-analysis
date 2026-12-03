@@ -173,4 +173,59 @@ where btr.endstationname is null
 group by btr.startstationarrondissement 
 order by total_trips DESC;
 
+-- Day 3: stations table
 
+-- Problem found: a first version of the stations table (grouped by name AND borough)
+-- had 1,299 rows, but there are only 1,296 distinct station names.
+
+-- Investigation 1: any station with no name? Result: none
+SELECT * FROM stations WHERE station_name IS NULL;
+
+-- Investigation 2: which station names appear more than once?
+-- -- Which station names appear more than once, and with which boroughs?
+SELECT *
+FROM stations
+WHERE station_name IN (
+    SELECT station_name
+    FROM stations
+    GROUP BY station_name
+    HAVING COUNT(*) > 1
+)
+ORDER BY station_name;
+
+-- Result: 3 stations, each twice:
+--   Campus MIL (Outremont / NULL), Hochelaga / Dézéry (Mercier–Hochelaga-Maisonneuve / NULL),
+--   Boyer / Jean-Talon (Rosemont–La Petite-Patrie / Villeray–Saint-Michel–Parc-Extension)
+
+-- Evidence for Boyer / Jean-Talon: which borough do most of its trips use?
+-- Result: Villeray–Saint-Michel–Parc-Extension has the most trips
+SELECT startstationarrondissement,
+       COUNT(*) AS trips,
+       MIN(to_timestamp(starttimems / 1000.0)) AS first_trip,
+       MAX(to_timestamp(starttimems / 1000.0)) AS last_trip
+FROM bixi_trips_raw
+WHERE startstationname = 'Boyer / Jean-Talon'
+GROUP BY startstationarrondissement;
+
+-- Final build: one row per station.
+-- Assumptions:
+--   - Where a station has a borough and a NULL, the NULL is ignored
+--   - Boyer / Jean-Talon: assigned to Villeray–Saint-Michel–Parc-Extension,
+--     the borough with the most of its trips
+DROP TABLE stations;
+
+CREATE TABLE stations AS
+SELECT startstationname                AS station_name,
+       MAX(startstationarrondissement) AS borough,
+       AVG(startstationlatitude)       AS latitude,
+       AVG(startstationlongitude)      AS longitude
+FROM bixi_trips_raw
+GROUP BY startstationname;
+
+UPDATE stations
+SET borough = 'Villeray—Saint-Michel—Parc-Extension'
+WHERE station_name = 'Boyer / Jean-Talon';
+
+-- Checks (all passed):
+SELECT COUNT(*) FROM stations;  -- 1,296 = distinct station names
+SELECT * FROM stations WHERE station_name = 'Boyer / Jean-Talon';  -- 1 row, Villeray
