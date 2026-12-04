@@ -173,7 +173,7 @@ where btr.endstationname is null
 group by btr.startstationarrondissement 
 order by total_trips DESC;
 
--- Day 3: stations table
+                      -- Day 3: stations table
 
 -- Problem found: a first version of the stations table (grouped by name AND borough)
 -- had 1,299 rows, but there are only 1,296 distinct station names.
@@ -207,25 +207,131 @@ FROM bixi_trips_raw
 WHERE startstationname = 'Boyer / Jean-Talon'
 GROUP BY startstationarrondissement;
 
--- Final build: one row per station.
+-- Finding: Task 2's INNER vs LEFT JOIN difference (51,932) was 109 trips larger
+-- than the NULL end-station count (51,823). The first stations table was built from
+-- START stations only, so 7 stations used only as arrivals were missing.
+
+-- End stations missing from the (first) stations table — result: 7 names, 109 trips
+--   Real stations: REM Ste-Dorothée, Hôpital Notre-Dame, Jacinthes / des Nénuphars
+--   Operational/test: Cyclo winter station, Cyclo PBSC, Cyclo Gervais, Test ECO5.1.1
+SELECT btr.endstationname,
+       COUNT(*) AS trips
+FROM bixi_trips_raw btr
+LEFT JOIN stations s
+       ON btr.endstationname = s.station_name
+WHERE s.station_name IS NULL
+  AND btr.endstationname IS NOT NULL
+GROUP BY btr.endstationname
+ORDER BY trips DESC;
+
+-- Final build: one row per station, from BOTH start and end columns.
 -- Assumptions:
 --   - Where a station has a borough and a NULL, the NULL is ignored
---   - Boyer / Jean-Talon: assigned to Villeray–Saint-Michel–Parc-Extension,
---     the borough with the most of its trips
+--   - Boyer / Jean-Talon: assigned to Villeray–Saint-Michel–Parc-Extension (most trips)
+--   - Operational/test stations (Cyclo…, Test…, MTL-lab…) are kept here,
+--     and their trips will be excluded during Day 4 cleaning
 DROP TABLE stations;
 
 CREATE TABLE stations AS
-SELECT startstationname                AS station_name,
-       MAX(startstationarrondissement) AS borough,
-       AVG(startstationlatitude)       AS latitude,
-       AVG(startstationlongitude)      AS longitude
-FROM bixi_trips_raw
-GROUP BY startstationname;
+SELECT station_name,
+       MAX(borough)   AS borough,
+       AVG(latitude)  AS latitude,
+       AVG(longitude) AS longitude
+FROM (
+    SELECT startstationname AS station_name, startstationarrondissement AS borough,
+           startstationlatitude AS latitude, startstationlongitude AS longitude
+    FROM bixi_trips_raw
+    UNION ALL
+    SELECT endstationname, endstationarrondissement,
+           endstationlatitude, endstationlongitude
+    FROM bixi_trips_raw
+    WHERE endstationname IS NOT NULL
+) AS all_station_rows
+GROUP BY station_name;
 
 UPDATE stations
 SET borough = 'Villeray—Saint-Michel—Parc-Extension'
 WHERE station_name = 'Boyer / Jean-Talon';
 
 -- Checks (all passed):
-SELECT COUNT(*) FROM stations;  -- 1,296 = distinct station names
-SELECT * FROM stations WHERE station_name = 'Boyer / Jean-Talon';  -- 1 row, Villeray
+SELECT COUNT(*) FROM stations;  -- 1,303 (1,296 start stations + 7 arrival-only)
+-- Missing end stations query above now returns no rows
+-- Duplicates query (Investigation 2) returns no rows
+
+
+                -- Day 3: joins
+
+--1. INNER JOIN: trips per borough, using the stations table's borough
+
+select count(btr.startstationname) as trips, s.borough
+from bixi_trips_raw btr 
+join stations s 
+on 	btr.startstationname = s.station_name 
+group by s.borough 
+ORDER BY trips DESC;
+
+--2. LEFT JOIN vs INNER JOIN: trips per end borough
+-- 2a. INNER JOIN: only trips whose end station matches a station
+SELECT s.borough AS end_borough,
+       COUNT(*)   AS trips
+FROM bixi_trips_raw btr
+JOIN stations s
+  ON btr.endstationname = s.station_name
+GROUP BY s.borough
+ORDER BY trips DESC;
+
+-- 2b. LEFT JOIN: every trip, including those with no end station
+SELECT s.borough AS end_borough,
+       COUNT(*)   AS trips
+FROM bixi_trips_raw btr
+LEFT JOIN stations s
+  ON btr.endstationname = s.station_name
+GROUP BY s.borough
+ORDER BY trips DESC;
+
+-- Checks:
+-- Total INNER JOIN: 14197540   Total LEFT JOIN: 14249363 (should be 14,249,363)
+-- Difference: 51823 trips
+-- Why: INNER JOIN drops trips whose endstationname is NULL (no match is possible),
+-- and LEFT JOIN keeps them, with a NULL end_borough.
+-- Confirm: the difference should equal the count below
+SELECT COUNT(*) FROM bixi_trips_raw WHERE endstationname IS NULL;  -- 51823
+
+
+-- Task 3: stations that were never an end station (zero arrivals)
+-- Result: 1 station, MTL-lab-20-docks (likely an internal test station)
+-- Checks:
+--   - Raw table: 0 trips ended at MTL-lab-20-docks
+--   - 1 (this result) + 1302 (stations with at least one arrival, EXISTS count) = 1,303
+
+--3. Anti-join: stations that were never an end station (zero arrivals)
+      --WHERE NOT EXISTS approach :
+SELECT s.station_name
+FROM stations s
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM bixi_trips_raw btr
+    WHERE btr.endstationname = s.station_name
+);
+
+  --LEFT JOIN + IS NULL approach :
+SELECT s.station_name
+FROM stations s
+LEFT JOIN bixi_trips_raw btr
+       ON btr.endstationname = s.station_name
+WHERE btr.endstationname IS NULL;
+
+--Quick sanity check : trips whose end station is missing from the stations table
+-- Result (after the rebuild, aka the fix): no rows
+SELECT btr.endstationname,
+       COUNT(*) AS trips
+FROM bixi_trips_raw btr
+LEFT JOIN stations s
+       ON btr.endstationname = s.station_name
+WHERE s.station_name IS NULL
+  AND btr.endstationname IS NOT NULL
+GROUP BY btr.endstationname
+ORDER BY trips DESC;
+
+
+
