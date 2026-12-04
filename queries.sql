@@ -333,5 +333,23 @@ WHERE s.station_name IS NULL
 GROUP BY btr.endstationname
 ORDER BY trips DESC;
 
+-- Day 3: view
+
+CREATE VIEW trips_with_stations AS
+SELECT t.startstationname AS start_station,
+       ss.borough         AS start_borough,
+       t.endstationname   AS end_station,
+       es.borough         AS end_borough,
+       to_timestamp(t.starttimems / 1000.0) AT TIME ZONE 'America/Toronto' AS start_time,
+       to_timestamp(t.endtimems / 1000.0)   AT TIME ZONE 'America/Toronto' AS end_time,
+       (t.endtimems - t.starttimems) / 60000.0 AS duration_min
+FROM bixi_trips_raw t
+left join stations ss
+on t.startstationname = ss.station_name
+left join stations es
+on t.endstationname = es.station_name;
+
+--PS : I aliased stations table 2 different ways (i.e, ss & es) to demonstrate start station and end station
+
 
 
