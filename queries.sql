@@ -351,5 +351,108 @@ on t.endstationname = es.station_name;
 
 --PS : I aliased stations table 2 different ways (i.e, ss & es) to demonstrate start station and end station
 
+-- Day 4: CTEs
+--PS: used the values from the created view table above
+WITH per_borough AS (select count (*) as total_trips, tws.start_borough  as start_borough
+from trips_with_stations tws 
+group by tws.start_borough 
+)
+SELECT start_borough,
+       total_trips,
+       ROUND(total_trips * 100.0 / (SELECT SUM(total_trips) FROM per_borough), 2) AS pct_of_trips
+FROM per_borough
+ORDER BY pct_of_trips DESC;
+ --a smell test to check with is to see if percentages add up to 100
 
+ -- Day 4: data quality report
+
+--Now I need to start reading into the data and cleaning when i can, so i needed to weed out:
+--Stations that are either tests, bike docks, recharges, mechanics, so not a customer ride
+-- incomplete_trips:   no end time or no end station
+-- negative_or_zero:   end time not after start time
+-- over_3_hours:       duration over 10,800,000 ms, mostly undocked bikes
+-- under_1_minute:     duration under 60,000 ms (but above 0), riders re-docking faulty bikes, not real trips
+ SELECT
+    COUNT(*) AS total_trips,
+    SUM(CASE WHEN startstationname LIKE 'Cyclo%'
+               OR endstationname   LIKE 'Cyclo%'
+               OR startstationname LIKE 'Test%'
+               OR endstationname   LIKE 'Test%'
+               OR startstationname LIKE 'MTL-lab%'
+               OR endstationname   LIKE 'MTL-lab%'
+             THEN 1 ELSE 0 END) AS test_station_trips, 
+    SUM(case when startstationname is null
+    		 or endstationname is null
+    		 OR endtimems IS NULL
+    	     then 1 else 0 end) as incomplete_trips,
+    SUM(case when starttimems > endtimems
+    	   then 1 else 0 end) as negative_or_zero,
+    SUM(case when endtimems - starttimems >= 10800000
+    	   then 1 else 0 end) as over_3_hours,
+    SUM(case when endtimems - starttimems < 60000
+        and endtimems - starttimems > 0
+    	   then 1 else 0 end) as under_1_minute
+FROM bixi_trips_raw;
+
+--Result is the following : 
+test_station_trips:104, incomplete_trips : 51823, negative_or_zero:0, over 3 hours: 28583, under 1 min: 184996
+
+
+-- Day 4: trips_clean
+--the clean table that will be used from now on 
+CREATE VIEW trips_clean AS
+SELECT *
+FROM trips_with_stations
+WHERE start_station not like 'MTL-lab%' and start_station not like 'Test%' and start_station not like 'Cyclo%'
+and end_station not like 'MTL-lab%' and end_station not like 'Test%' and end_station not like 'Cyclo%'
+and end_station is not null 
+and end_time is not null
+and duration_min between 1 and 180;
+
+-- Day 4: business questions
+--1.Which 10 stations have the most departures?
+--2.When does Montreal ride: busiest hours on weekdays vs weekends?
+--3.How does ridership change month by month over the season?
+--4.Which boroughs have the most trips, and which have the longest average trips?
+--5.What are the 10 most popular routes (start → end station)?
+--6.What share of trips are round trips, and which stations have the most?
+--7.Which stations have far more departures than arrivals? (BIXI then has to truck bikes back, which is called rebalancing.)
+--8.Are weekend trips longer than weekday trips?
+
+--  Q1 :  
+          select start_station, count (*) as trips 
+          from trips_clean
+          group by start_station 
+          order by trips desc
+          limit 10;
+
+NOTE : outcome was very similar to day 2 top 10 busiest start stations, the slight difference was due to data cleaning 
+
+-- Q2 :    
+        SELECT 
+    EXTRACT(HOUR FROM start_time) AS hour_of_day,
+    CASE WHEN EXTRACT(DOW FROM start_time) IN (0, 6) THEN 'Weekend' ELSE 'Weekday' END AS day_type,
+    COUNT(*) AS trips
+FROM trips_clean 
+GROUP BY hour_of_day, day_type 
+ORDER BY trips DESC;
+
+
+-- Q3 :
+        select count (*) as trips,
+        EXTRACT(MONTH FROM start_time) as months
+        from trips_clean 
+        group by months 
+        order by months ASC; 
+
+--I ordered by months instead of trips so that the outcome will be able to tell a story of how trips went up or down by month
+Seemingly the busiest months are the hottest ones, which is normal given montreals weather
+
+-- Q4 :
+        select start_borough, 
+count (*) as trips,
+ROUND(AVG(duration_min ), 2) AS avg_trip_length
+from trips_clean 
+group by start_borough 
+order by trips  desc;
 
