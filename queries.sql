@@ -419,7 +419,7 @@ and duration_min between 1 and 180;
 --7.Which stations have far more departures than arrivals? (BIXI then has to truck bikes back, which is called rebalancing.)
 --8.Are weekend trips longer than weekday trips?
 
---  Q1 :  
+--1.Which 10 stations have the most departures?
           select start_station, count (*) as trips 
           from trips_clean
           group by start_station 
@@ -428,7 +428,7 @@ and duration_min between 1 and 180;
 
 NOTE : outcome was very similar to day 2 top 10 busiest start stations, the slight difference was due to data cleaning 
 
--- Q2 :    
+--2.When does Montreal ride: busiest hours on weekdays vs weekends?
         SELECT 
     EXTRACT(HOUR FROM start_time) AS hour_of_day,
     CASE WHEN EXTRACT(DOW FROM start_time) IN (0, 6) THEN 'Weekend' ELSE 'Weekday' END AS day_type,
@@ -438,7 +438,7 @@ GROUP BY hour_of_day, day_type
 ORDER BY trips DESC;
 
 
--- Q3 :
+--3.How does ridership change month by month over the season?
         select count (*) as trips,
         EXTRACT(MONTH FROM start_time) as months
         from trips_clean 
@@ -448,7 +448,7 @@ ORDER BY trips DESC;
 --I ordered by months instead of trips so that the outcome will be able to tell a story of how trips went up or down by month
 Seemingly the busiest months are the hottest ones, which is normal given montreals weather
 
--- Q4 :
+--4.Which boroughs have the most trips, and which have the longest average trips?
         select start_borough, 
 count (*) as trips,
 ROUND(AVG(duration_min ), 2) AS avg_trip_length
@@ -456,3 +456,56 @@ from trips_clean
 group by start_borough 
 order by trips  desc;
 
+--5.What are the 10 most popular routes (start → end station)?
+select start_station, tc.end_station, count (*) as trips  
+from trips_clean tc 
+group by start_station, end_station 
+order by trips desc 
+limit 10;
+
+--6.What share of trips are round trips, and which stations have the most?
+--the stations with the highest share are :
+SELECT 
+    tc.start_station ,
+    COUNT(*) AS trips,
+    SUM(CASE WHEN start_station = end_station THEN 1 ELSE 0 END) AS round_trips,
+    ROUND(SUM(case when start_station = end_station then 1 else 0 end)* 100.0 / count (*) ,2) AS pct_of_round_trips    
+FROM trips_clean tc 
+group by start_station
+having count (*)>=1000
+order by pct_of_round_trips desc;   
+
+--2.49% of trips are round trips :
+SELECT ROUND(SUM(case when start_station = end_station then 1 else 0 end)* 100.0 / count (*) ,2) AS pct_of_round_trips    
+FROM trips_clean tc ;
+
+--7.Which stations have far more departures than arrivals? (BIXI then has to truck bikes back, which is called rebalancing.)
+with departures as (
+select tc.start_station as station, count(*) as departures
+from trips_clean tc
+group by start_station ),
+arrivals as 
+(select tc.end_station as station, count(*) as arrivals
+from trips_clean tc
+group by end_station )
+select  s.station_name, arrivals, departures, COALESCE(departures , 0) - coalesce(arrivals,0) as net_outflow
+from stations s 
+left join arrivals a on s.station_name = a.station 
+left join departures d on s.station_name = d.station 
+order by net_outflow desc ;
+
+--8.Are weekend trips longer than weekday trips?
+
+-- Q8 finding: yes. Weekend trips are longer: median 11.0 vs 10.5 min (avg 14.8 vs 13.8).
+-- Average > median in both groups: a few long rides skew the average, so median = typical trip.
+--What the result likely means: weekend riding leans more toward leisure, and weekday riding toward commuting.
+
+
+select case when extract (dow from start_time) in (0,6) then 'weekend' else 'weekday' end as day_type,
+ round(avg(duration_min) ,2) as avg_duration,
+--PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY duration_min) AS median_duration_min
+ from trips_clean tc
+ group by day_type
+ order by avg_duration desc;
+
+--the percentile line is only added to calculate median and reinforce results 
