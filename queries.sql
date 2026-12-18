@@ -509,3 +509,123 @@ select case when extract (dow from start_time) in (0,6) then 'weekend' else 'wee
  order by avg_duration desc;
 
 --the percentile line is only added to calculate median and reinforce results 
+
+
+-- Day 5, Exercise 1: rank every station by number of departures
+WITH departures AS (
+    SELECT
+        start_station,
+        start_borough,
+        COUNT(*) AS trips
+    FROM trips_clean
+    GROUP BY
+        start_station,
+        start_borough
+)
+
+SELECT
+    start_station,
+    start_borough,
+    trips,
+    RANK() OVER (ORDER BY trips DESC) AS station_rank
+FROM departures
+ORDER BY station_rank;
+
+
+-- Day 5, Exercise 2: top 3 stations by departures in each borough
+-- ROW_NUMBER (not RANK): exactly 3 stations per borough, even if two stations tie for 3rd
+WITH departures AS (
+    SELECT
+        start_station,
+        start_borough,
+        COUNT(*) AS trips
+    FROM trips_clean
+    GROUP BY
+        start_station,
+        start_borough
+),
+
+ranked AS (
+    SELECT
+        start_station,
+        start_borough,
+        trips,
+        ROW_NUMBER() OVER (
+            PARTITION BY start_borough
+            ORDER BY trips DESC
+        ) AS rank_in_borough
+    FROM departures
+)
+
+SELECT
+    start_borough,
+    rank_in_borough,
+    start_station,
+    trips
+FROM ranked
+WHERE rank_in_borough <= 3
+ORDER BY
+    start_borough,
+    rank_in_borough;
+
+-- Day 5, Exercise 3 :month-over-month change in trips
+-- First month has no previous month: change is left NULL (unknown, not zero)
+
+WITH monthly AS (
+SELECT EXTRACT (MONTH FROM tc.start_time ) AS month_num,
+count(*) AS trips,
+COUNT(*) * 1.0 / COUNT(DISTINCT start_time::date) AS avg_trips_per_day
+FROM trips_clean tc 
+GROUP BY month_num 
+),
+previous AS (
+SELECT
+	month_num,
+	trips,
+	LAG(trips) OVER(ORDER BY month_num) AS prev_month_trips
+FROM
+	monthly 
+)
+SELECT
+	month_num,
+	trips,
+	prev_month_trips,
+	trips - prev_month_trips AS monthly_trip_comparison,
+	round((trips - prev_month_trips ) * 100.0/ prev_month_trips , 1) AS prcnt_change
+FROM
+	previous
+ORDER BY month_num ASC  ;
+
+-- Day 5, Exercise 4: monthly change and running total (running total meaning the cumulative amount up to that exact point)
+
+WITH monthly_stats AS (
+SELECT
+	EXTRACT (MONTH FROM	tc.start_time ) AS month_num,
+	COUNT(*) AS trips
+FROM
+	trips_clean tc
+GROUP BY
+	month_num 
+),
+previous AS (
+SELECT
+	month_num,
+	trips,
+	LAG(trips) OVER(ORDER BY month_num) AS prev_month_trips,
+	SUM(trips) OVER (
+	ORDER BY month_num ) AS running_total
+FROM
+	monthly 
+)
+SELECT
+	month_num,
+	trips,
+	prev_month_trips,
+	trips - prev_month_trips AS change_in_trips,
+	ROUND((trips - prev_month_trips ) * 100.0 / prev_month_trips , 1) AS pct_change, 
+	running_total, 
+	ROUND(running_total * 100.0 / SUM(trips) OVER() , 1) AS pct_of_year
+FROM
+	previous
+ORDER BY
+	month_num ;
