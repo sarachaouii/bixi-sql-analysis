@@ -1,0 +1,559 @@
+﻿"month_num","start_borough","day_type","trips","avg_duration_min"
+1,Ahuntsic-Cartierville,Weekday,561,19.92
+1,Ahuntsic-Cartierville,Weekend,110,24.19
+1,Côte-des-Neiges - Notre-Dame-de-Grâce,Weekday,1193,18.99
+1,Côte-des-Neiges - Notre-Dame-de-Grâce,Weekend,244,16.71
+1,Le Plateau-Mont-Royal,Weekday,23301,12.88
+1,Le Plateau-Mont-Royal,Weekend,5975,12.02
+1,Le Sud-Ouest,Weekday,3006,13.11
+1,Le Sud-Ouest,Weekend,866,13.43
+1,Mercier - Hochelaga-Maisonneuve,Weekday,2331,14.77
+1,Mercier - Hochelaga-Maisonneuve,Weekend,515,14.38
+1,Outremont,Weekday,565,18.65
+1,Outremont,Weekend,100,18.05
+1,Rosemont - La Petite-Patrie,Weekday,6550,17.52
+1,Rosemont - La Petite-Patrie,Weekend,1585,15.79
+1,Verdun,Weekday,841,12.95
+1,Verdun,Weekend,186,15.59
+1,Ville-Marie,Weekday,18216,14.96
+1,Ville-Marie,Weekend,3796,14.44
+1,Villeray—Saint-Michel—Parc-Extension,Weekday,1376,20.37
+1,Villeray—Saint-Michel—Parc-Extension,Weekend,345,18.66
+1,Westmount,Weekday,135,13.47
+1,Westmount,Weekend,17,11.34
+2,Ahuntsic-Cartierville,Weekday,351,19.82
+2,Ahuntsic-Cartierville,Weekend,65,20.51
+2,Côte-des-Neiges - Notre-Dame-de-Grâce,Weekday,715,19.81
+2,Côte-des-Neiges - Notre-Dame-de-Grâce,Weekend,136,18.48
+2,Le Plateau-Mont-Royal,Weekday,13424,13.66
+2,Le Plateau-Mont-Royal,Weekend,3841,13.20
+2,Le Sud-Ouest,Weekday,1747,14.06
+2,Le Sud-Ouest,Weekend,558,14.62
+2,Mercier - Hochelaga-Maisonneuve,Weekday,1296,15.25
+2,Mercier - Hochelaga-Maisonneuve,Weekend,319,15.12
+2,Outremont,Weekday,363,18.64
+2,Outremont,Weekend,72,21.09
+2,Rosemont - La Petite-Patrie,Weekday,3742,17.74
+2,Rosemont - La Petite-Patrie,Weekend,1046,16.84
+2,Verdun,Weekday,499,13.74
+2,Verdun,Weekend,118,14.76
+2,Ville-Marie,Weekday,10817,15.23
+2,Ville-Marie,Weekend,2550,15.05
+2,Villeray—Saint-Michel—Parc-Extension,Weekday,703,20.64
+2,Villeray—Saint-Michel—Parc-Extension,Weekend,204,20.17
+2,Westmount,Weekday,101,14.09
+2,Westmount,Weekend,18,16.25
+3,Ahuntsic-Cartierville,Weekday,865,20.55
+3,Ahuntsic-Cartierville,Weekend,209,25.05
+3,Côte-des-Neiges - Notre-Dame-de-Grâce,Weekday,2331,20.39
+3,Côte-des-Neiges - Notre-Dame-de-Grâce,Weekend,563,22.31
+3,Le Plateau-Mont-Royal,Weekday,40229,12.00
+3,Le Plateau-Mont-Royal,Weekend,12761,12.39
+3,Le Sud-Ouest,Weekday,4979,14.04
+3,Le Sud-Ouest,Weekend,1858,17.00
+3,Mercier - Hochelaga-Maisonneuve,Weekday,3301,16.07
+3,Mercier - Hochelaga-Maisonneuve,Weekend,978,16.74
+3,Outremont,Weekday,1145,17.98
+3,Outremont,Weekend,286,19.87
+3,Rosemont - La Petite-Patrie,Weekday,10279,16.39
+3,Rosemont - La Petite-Patrie,Weekend,3302,16.75
+3,Verdun,Weekday,1489,15.06
+3,Verdun,Weekend,498,17.88
+3,Ville-Marie,Weekday,28176,14.03
+3,Ville-Marie,Weekend,7438,15.50
+3,Villeray—Saint-Michel—Parc-Extension,Weekday,2215,19.94
+3,Villeray—Saint-Michel—Parc-Extension,Weekend,637,20.48
+3,Westmount,Weekday,292,15.81
+3,Westmount,Weekend,78,16.98
+4,Ahuntsic-Cartierville,Weekday,7378,17.98
+4,Ahuntsic-Cartierville,Weekend,1766,19.30
+4,Anjou,Weekday,334,17.96
+4,Anjou,Weekend,80,21.10
+4,Boucherville,Weekday,45,21.63
+4,Boucherville,Weekend,12,20.32
+4,Côte-des-Neiges - Notre-Dame-de-Grâce,Weekday,19996,15.72
+4,Côte-des-Neiges - Notre-Dame-de-Grâce,Weekend,5069,16.77
+4,Lachine,Weekday,888,28.73
+4,Lachine,Weekend,335,32.62
+4,LaSalle,Weekday,1796,22.74
+4,LaSalle,Weekend,494,26.67
+4,Laval,Weekday,2098,21.66
+4,Laval,Weekend,666,24.80
+4,Le Plateau-Mont-Royal,Weekday,199633,10.81
+4,Le Plateau-Mont-Royal,Weekend,58486,11.37
+4,Le Sud-Ouest,Weekday,34050,13.07
+4,Le Sud-Ouest,Weekend,10146,15.90
+4,Longueuil,Weekday,2145,19.64
+4,Longueuil,Weekend,639,23.81
+4,Mercier - Hochelaga-Maisonneuve,Weekday,20775,13.32
+4,Mercier - Hochelaga-Maisonneuve,Weekend,5294,14.49
+4,Mont-Royal,Weekday,957,16.86
+4,Mont-Royal,Weekend,194,17.77
+4,Montréal-Est,Weekday,52,28.35
+4,Montréal-Est,Weekend,19,36.87
+4,Montréal-Nord,Weekday,426,27.53
+4,Montréal-Nord,Weekend,130,30.92
+4,Outremont,Weekday,9264,13.27
+4,Outremont,Weekend,2396,13.43
+4,Rivière-des-Prairies - Pointe-aux-Trembles,Weekday,215,30.26
+4,Rivière-des-Prairies - Pointe-aux-Trembles,Weekend,71,30.80
+4,Rosemont - La Petite-Patrie,Weekday,73631,13.37
+4,Rosemont - La Petite-Patrie,Weekend,21044,13.78
+4,Saint-Laurent,Weekday,1277,20.15
+4,Saint-Laurent,Weekend,261,22.71
+4,Saint-Léonard,Weekday,873,21.23
+4,Saint-Léonard,Weekend,251,26.59
+4,Sainte-Julie,Weekday,14,27.40
+4,Sainte-Julie,Weekend,11,27.60
+4,Terrebonne,Weekday,38,23.69
+4,Terrebonne,Weekend,6,47.81
+4,Verdun,Weekday,10014,14.26
+4,Verdun,Weekend,2677,17.17
+4,Ville-Marie,Weekday,131797,13.35
+4,Ville-Marie,Weekend,34791,14.81
+4,Villeray—Saint-Michel—Parc-Extension,Weekday,26960,14.23
+4,Villeray—Saint-Michel—Parc-Extension,Weekend,7510,15.11
+4,Westmount,Weekday,3904,13.56
+4,Westmount,Weekend,940,14.79
+5,Ahuntsic-Cartierville,Weekday,17969,18.34
+5,Ahuntsic-Cartierville,Weekend,5014,20.01
+5,Anjou,Weekday,1093,18.39
+5,Anjou,Weekend,322,21.68
+5,Boucherville,Weekday,158,21.68
+5,Boucherville,Weekend,61,37.76
+5,Côte-des-Neiges - Notre-Dame-de-Grâce,Weekday,48742,16.18
+5,Côte-des-Neiges - Notre-Dame-de-Grâce,Weekend,13753,16.17
+5,Lachine,Weekday,2947,29.08
+5,Lachine,Weekend,1689,31.83
+5,LaSalle,Weekday,5446,23.12
+5,LaSalle,Weekend,1942,25.95
+5,Laval,Weekday,6874,21.33
+5,Laval,Weekend,2184,24.95
+5,Le Plateau-Mont-Royal,Weekday,387184,11.60
+5,Le Plateau-Mont-Royal,Weekend,131671,12.12
+5,Le Sud-Ouest,Weekday,85932,14.00
+5,Le Sud-Ouest,Weekend,28500,16.08
+5,LÎle-Bizard - Sainte-Geneviève,Weekend,1,15.73
+5,Longueuil,Weekday,7402,19.01
+5,Longueuil,Weekend,2433,22.66
+5,Mercier - Hochelaga-Maisonneuve,Weekday,46940,14.23
+5,Mercier - Hochelaga-Maisonneuve,Weekend,14185,14.81
+5,Mont-Royal,Weekday,3240,17.66
+5,Mont-Royal,Weekend,831,18.07
+5,Montréal-Est,Weekday,157,26.28
+5,Montréal-Est,Weekend,69,27.68
+5,Montréal-Nord,Weekday,1311,26.89
+5,Montréal-Nord,Weekend,473,29.49
+5,Outremont,Weekday,20955,13.53
+5,Outremont,Weekend,6203,14.14
+5,Pierrefonds - Roxboro,Weekday,12,38.05
+5,Pierrefonds - Roxboro,Weekend,7,17.17
+5,Rivière-des-Prairies - Pointe-aux-Trembles,Weekday,685,28.41
+5,Rivière-des-Prairies - Pointe-aux-Trembles,Weekend,310,27.49
+5,Rosemont - La Petite-Patrie,Weekday,154564,13.90
+5,Rosemont - La Petite-Patrie,Weekend,52023,14.20
+5,Saint-Laurent,Weekday,4204,20.30
+5,Saint-Laurent,Weekend,1108,23.19
+5,Saint-Léonard,Weekday,2683,22.20
+5,Saint-Léonard,Weekend,791,22.92
+5,Sainte-Julie,Weekday,45,24.39
+5,Sainte-Julie,Weekend,32,40.75
+5,Terrebonne,Weekday,105,29.90
+5,Terrebonne,Weekend,66,35.91
+5,Verdun,Weekday,25538,14.75
+5,Verdun,Weekend,8180,17.23
+5,Ville-Marie,Weekday,289588,14.09
+5,Ville-Marie,Weekend,83448,15.35
+5,Villeray—Saint-Michel—Parc-Extension,Weekday,61156,14.58
+5,Villeray—Saint-Michel—Parc-Extension,Weekend,19475,14.95
+5,Westmount,Weekday,10676,14.25
+5,Westmount,Weekend,2875,15.23
+6,Ahuntsic-Cartierville,Weekday,26181,20.07
+6,Ahuntsic-Cartierville,Weekend,8742,21.11
+6,Anjou,Weekday,2090,21.68
+6,Anjou,Weekend,616,23.24
+6,Boucherville,Weekday,373,25.28
+6,Boucherville,Weekend,170,31.75
+6,Côte-des-Neiges - Notre-Dame-de-Grâce,Weekday,69262,17.51
+6,Côte-des-Neiges - Notre-Dame-de-Grâce,Weekend,21616,17.55
+6,Lachine,Weekday,4576,29.47
+6,Lachine,Weekend,2886,34.01
+6,LaSalle,Weekday,7611,24.10
+6,LaSalle,Weekend,3415,27.29
+6,Laval,Weekday,9334,21.90
+6,Laval,Weekend,3157,23.85
+6,Le Plateau-Mont-Royal,Weekday,488906,12.47
+6,Le Plateau-Mont-Royal,Weekend,194007,13.04
+6,Le Sud-Ouest,Weekday,120951,15.07
+6,Le Sud-Ouest,Weekend,51142,17.12
+6,LÎle-Bizard - Sainte-Geneviève,Weekday,25,27.23
+6,LÎle-Bizard - Sainte-Geneviève,Weekend,18,28.30
+6,Longueuil,Weekday,10260,20.53
+6,Longueuil,Weekend,4110,23.13
+6,Mercier - Hochelaga-Maisonneuve,Weekday,67430,16.16
+6,Mercier - Hochelaga-Maisonneuve,Weekend,24025,16.05
+6,Mont-Royal,Weekday,5025,18.51
+6,Mont-Royal,Weekend,1534,19.47
+6,Montréal-Est,Weekday,292,26.59
+6,Montréal-Est,Weekend,186,32.43
+6,Montréal-Nord,Weekday,2625,28.05
+6,Montréal-Nord,Weekend,1033,28.36
+6,Outremont,Weekday,25330,14.32
+6,Outremont,Weekend,8732,14.92
+6,Pierrefonds - Roxboro,Weekday,717,30.32
+6,Pierrefonds - Roxboro,Weekend,333,32.26
+6,Rivière-des-Prairies - Pointe-aux-Trembles,Weekday,1172,30.86
+6,Rivière-des-Prairies - Pointe-aux-Trembles,Weekend,592,36.50
+6,Rosemont - La Petite-Patrie,Weekday,197947,14.70
+6,Rosemont - La Petite-Patrie,Weekend,75453,14.88
+6,Saint-Laurent,Weekday,7138,22.77
+6,Saint-Laurent,Weekend,2075,22.53
+6,Saint-Léonard,Weekday,3893,23.84
+6,Saint-Léonard,Weekend,1306,23.06
+6,Sainte-Julie,Weekday,52,27.20
+6,Sainte-Julie,Weekend,38,29.63
+6,Terrebonne,Weekday,160,34.64
+6,Terrebonne,Weekend,55,50.66
+6,Verdun,Weekday,38055,16.00
+6,Verdun,Weekend,15239,18.36
+6,Ville-Marie,Weekday,401659,15.27
+6,Ville-Marie,Weekend,145031,16.29
+6,Villeray—Saint-Michel—Parc-Extension,Weekday,80224,16.04
+6,Villeray—Saint-Michel—Parc-Extension,Weekend,28361,16.22
+6,Westmount,Weekday,14458,15.21
+6,Westmount,Weekend,4534,15.60
+7,Ahuntsic-Cartierville,Weekday,27221,18.33
+7,Ahuntsic-Cartierville,Weekend,7359,19.92
+7,Anjou,Weekday,1869,21.50
+7,Anjou,Weekend,480,19.66
+7,Boucherville,Weekday,483,27.56
+7,Boucherville,Weekend,155,33.07
+7,Côte-des-Neiges - Notre-Dame-de-Grâce,Weekday,68917,16.29
+7,Côte-des-Neiges - Notre-Dame-de-Grâce,Weekend,19320,16.39
+7,Deux-Montagnes,Weekday,122,43.91
+7,Deux-Montagnes,Weekend,51,49.68
+7,Lachine,Weekday,4662,29.81
+7,Lachine,Weekend,2557,34.18
+7,LaSalle,Weekday,8215,23.73
+7,LaSalle,Weekend,3128,26.58
+7,Laval,Weekday,9517,20.76
+7,Laval,Weekend,2902,23.69
+7,Le Plateau-Mont-Royal,Weekday,539569,12.11
+7,Le Plateau-Mont-Royal,Weekend,172743,12.88
+7,Le Sud-Ouest,Weekday,136266,14.58
+7,Le Sud-Ouest,Weekend,46847,16.63
+7,LÎle-Bizard - Sainte-Geneviève,Weekday,44,27.59
+7,LÎle-Bizard - Sainte-Geneviève,Weekend,13,33.93
+7,Longueuil,Weekday,12412,19.69
+7,Longueuil,Weekend,3869,21.65
+7,Mercier - Hochelaga-Maisonneuve,Weekday,75978,14.92
+7,Mercier - Hochelaga-Maisonneuve,Weekend,23049,15.69
+7,Mont-Royal,Weekday,4818,17.73
+7,Mont-Royal,Weekend,1231,19.51
+7,Montréal-Est,Weekday,374,27.26
+7,Montréal-Est,Weekend,118,27.73
+7,Montréal-Nord,Weekday,2914,24.90
+7,Montréal-Nord,Weekend,905,29.05
+7,Outremont,Weekday,25350,14.11
+7,Outremont,Weekend,7418,14.91
+7,Pierrefonds - Roxboro,Weekday,677,29.07
+7,Pierrefonds - Roxboro,Weekend,363,30.06
+7,Rivière-des-Prairies - Pointe-aux-Trembles,Weekday,902,27.46
+7,Rivière-des-Prairies - Pointe-aux-Trembles,Weekend,407,32.69
+7,Rosemont - La Petite-Patrie,Weekday,215613,14.18
+7,Rosemont - La Petite-Patrie,Weekend,68068,14.54
+7,Saint-Eustache,Weekday,135,33.74
+7,Saint-Eustache,Weekend,65,43.27
+7,Saint-Lambert,Weekday,249,32.11
+7,Saint-Lambert,Weekend,121,32.72
+7,Saint-Laurent,Weekday,7376,19.74
+7,Saint-Laurent,Weekend,1890,20.82
+7,Saint-Léonard,Weekday,3999,22.71
+7,Saint-Léonard,Weekend,1122,23.03
+7,Sainte-Julie,Weekday,110,31.45
+7,Sainte-Julie,Weekend,36,39.22
+7,Sherbrooke,Weekday,4791,20.12
+7,Sherbrooke,Weekend,1905,24.60
+7,Terrebonne,Weekday,185,33.00
+7,Terrebonne,Weekend,62,38.70
+7,Verdun,Weekday,42787,15.42
+7,Verdun,Weekend,14797,17.55
+7,Ville-Marie,Weekday,449185,15.02
+7,Ville-Marie,Weekend,136123,16.63
+7,Villeray—Saint-Michel—Parc-Extension,Weekday,86054,15.22
+7,Villeray—Saint-Michel—Parc-Extension,Weekend,25456,15.67
+7,Westmount,Weekday,15324,14.29
+7,Westmount,Weekend,4304,14.98
+8,Ahuntsic-Cartierville,Weekday,25079,18.00
+8,Ahuntsic-Cartierville,Weekend,9139,19.36
+8,Anjou,Weekday,2817,20.80
+8,Anjou,Weekend,971,21.86
+8,Boucherville,Weekday,453,25.25
+8,Boucherville,Weekend,200,31.95
+8,Côte-des-Neiges - Notre-Dame-de-Grâce,Weekday,65495,16.08
+8,Côte-des-Neiges - Notre-Dame-de-Grâce,Weekend,23426,16.49
+8,Deux-Montagnes,Weekday,160,32.27
+8,Deux-Montagnes,Weekend,103,42.93
+8,Lachine,Weekday,4434,30.19
+8,Lachine,Weekend,3055,32.55
+8,LaSalle,Weekday,7490,23.17
+8,LaSalle,Weekend,3451,25.81
+8,Laval,Weekday,8727,20.65
+8,Laval,Weekend,3236,23.29
+8,Le Plateau-Mont-Royal,Weekday,498768,11.96
+8,Le Plateau-Mont-Royal,Weekend,216062,12.69
+8,Le Sud-Ouest,Weekday,123623,14.18
+8,Le Sud-Ouest,Weekend,54938,16.40
+8,LÎle-Bizard - Sainte-Geneviève,Weekday,41,21.17
+8,LÎle-Bizard - Sainte-Geneviève,Weekend,20,26.00
+8,Longueuil,Weekday,11474,18.77
+8,Longueuil,Weekend,4449,21.10
+8,Mercier - Hochelaga-Maisonneuve,Weekday,71289,14.33
+8,Mercier - Hochelaga-Maisonneuve,Weekend,28613,15.13
+8,Mont-Royal,Weekday,4594,17.52
+8,Mont-Royal,Weekend,1642,19.13
+8,Montréal-Est,Weekday,302,27.26
+8,Montréal-Est,Weekend,142,25.93
+8,Montréal-Nord,Weekday,2446,24.47
+8,Montréal-Nord,Weekend,952,25.52
+8,Outremont,Weekday,23932,14.10
+8,Outremont,Weekend,9205,14.23
+8,Pierrefonds - Roxboro,Weekday,586,29.13
+8,Pierrefonds - Roxboro,Weekend,371,28.42
+8,Rivière-des-Prairies - Pointe-aux-Trembles,Weekday,901,31.85
+8,Rivière-des-Prairies - Pointe-aux-Trembles,Weekend,458,32.09
+8,Rosemont - La Petite-Patrie,Weekday,201314,13.88
+8,Rosemont - La Petite-Patrie,Weekend,85309,14.38
+8,Saint-Eustache,Weekday,161,32.24
+8,Saint-Eustache,Weekend,102,34.97
+8,Saint-Lambert,Weekday,426,32.43
+8,Saint-Lambert,Weekend,265,34.14
+8,Saint-Laurent,Weekday,6507,19.66
+8,Saint-Laurent,Weekend,2147,21.92
+8,Saint-Léonard,Weekday,3490,22.81
+8,Saint-Léonard,Weekend,1252,22.39
+8,Sainte-Julie,Weekday,75,25.29
+8,Sainte-Julie,Weekend,58,30.60
+8,Sherbrooke,Weekday,4072,18.23
+8,Sherbrooke,Weekend,1725,23.03
+8,Terrebonne,Weekday,173,29.87
+8,Terrebonne,Weekend,93,36.35
+8,Verdun,Weekday,39868,14.98
+8,Verdun,Weekend,17637,17.56
+8,Ville-Marie,Weekday,391265,14.70
+8,Ville-Marie,Weekend,158077,16.33
+8,Villeray—Saint-Michel—Parc-Extension,Weekday,77258,14.82
+8,Villeray—Saint-Michel—Parc-Extension,Weekend,31634,15.40
+8,Westmount,Weekday,13551,13.93
+8,Westmount,Weekend,4547,14.81
+9,Ahuntsic-Cartierville,Weekday,26767,17.63
+9,Ahuntsic-Cartierville,Weekend,6997,19.29
+9,Anjou,Weekday,2604,18.42
+9,Anjou,Weekend,721,19.27
+9,Boucherville,Weekday,440,30.16
+9,Boucherville,Weekend,193,40.30
+9,Côte-des-Neiges - Notre-Dame-de-Grâce,Weekday,76483,15.92
+9,Côte-des-Neiges - Notre-Dame-de-Grâce,Weekend,19524,15.96
+9,Deux-Montagnes,Weekday,134,21.07
+9,Deux-Montagnes,Weekend,58,42.82
+9,Lachine,Weekday,3989,27.99
+9,Lachine,Weekend,1939,33.31
+9,LaSalle,Weekday,7550,21.37
+9,LaSalle,Weekend,2677,24.79
+9,Laval,Weekday,7995,19.91
+9,Laval,Weekend,2224,22.64
+9,Le Plateau-Mont-Royal,Weekday,531020,11.55
+9,Le Plateau-Mont-Royal,Weekend,183168,12.31
+9,Le Sud-Ouest,Weekday,116966,13.58
+9,Le Sud-Ouest,Weekend,39563,15.63
+9,LÎle-Bizard - Sainte-Geneviève,Weekday,33,22.56
+9,LÎle-Bizard - Sainte-Geneviève,Weekend,9,63.44
+9,Longueuil,Weekday,11275,18.04
+9,Longueuil,Weekend,3353,20.61
+9,Mercier - Hochelaga-Maisonneuve,Weekday,70898,14.16
+9,Mercier - Hochelaga-Maisonneuve,Weekend,21884,14.81
+9,Mont-Royal,Weekday,4622,16.42
+9,Mont-Royal,Weekend,1187,18.51
+9,Montréal-Est,Weekday,229,31.52
+9,Montréal-Est,Weekend,95,26.84
+9,Montréal-Nord,Weekday,2190,23.47
+9,Montréal-Nord,Weekend,650,25.70
+9,Outremont,Weekday,28631,13.91
+9,Outremont,Weekend,8391,13.65
+9,Pierrefonds - Roxboro,Weekday,380,29.87
+9,Pierrefonds - Roxboro,Weekend,199,33.95
+9,Rivière-des-Prairies - Pointe-aux-Trembles,Weekday,899,26.58
+9,Rivière-des-Prairies - Pointe-aux-Trembles,Weekend,264,29.33
+9,Rosemont - La Petite-Patrie,Weekday,202225,13.87
+9,Rosemont - La Petite-Patrie,Weekend,71437,14.45
+9,Saint-Eustache,Weekday,129,30.51
+9,Saint-Eustache,Weekend,71,25.71
+9,Saint-Lambert,Weekday,423,26.26
+9,Saint-Lambert,Weekend,206,29.14
+9,Saint-Laurent,Weekday,6983,19.34
+9,Saint-Laurent,Weekend,1600,21.38
+9,Saint-Léonard,Weekday,3067,20.65
+9,Saint-Léonard,Weekend,964,20.29
+9,Sainte-Julie,Weekday,96,14.09
+9,Sainte-Julie,Weekend,46,25.15
+9,Sherbrooke,Weekday,3579,14.92
+9,Sherbrooke,Weekend,1172,19.45
+9,Terrebonne,Weekday,170,24.53
+9,Terrebonne,Weekend,61,42.17
+9,Verdun,Weekday,37401,14.45
+9,Verdun,Weekend,12376,16.38
+9,Ville-Marie,Weekday,420726,14.02
+9,Ville-Marie,Weekend,121083,15.13
+9,Villeray—Saint-Michel—Parc-Extension,Weekday,79726,14.87
+9,Villeray—Saint-Michel—Parc-Extension,Weekend,24964,15.00
+9,Westmount,Weekday,15304,13.71
+9,Westmount,Weekend,3705,14.74
+10,Ahuntsic-Cartierville,Weekday,18012,16.24
+10,Ahuntsic-Cartierville,Weekend,5161,18.56
+10,Anjou,Weekday,1448,17.11
+10,Anjou,Weekend,463,18.46
+10,Boucherville,Weekday,231,20.70
+10,Boucherville,Weekend,119,38.10
+10,Côte-des-Neiges - Notre-Dame-de-Grâce,Weekday,56102,14.65
+10,Côte-des-Neiges - Notre-Dame-de-Grâce,Weekend,17008,14.87
+10,Deux-Montagnes,Weekday,82,16.51
+10,Deux-Montagnes,Weekend,47,34.60
+10,Lachine,Weekday,2071,26.53
+10,Lachine,Weekend,1560,34.48
+10,LaSalle,Weekday,4520,18.21
+10,LaSalle,Weekend,1889,25.07
+10,Laval,Weekday,5260,17.10
+10,Laval,Weekend,1681,20.82
+10,Le Plateau-Mont-Royal,Weekday,435980,10.82
+10,Le Plateau-Mont-Royal,Weekend,153324,11.83
+10,Le Sud-Ouest,Weekday,83184,11.93
+10,Le Sud-Ouest,Weekend,32132,15.09
+10,LÎle-Bizard - Sainte-Geneviève,Weekday,11,17.51
+10,LÎle-Bizard - Sainte-Geneviève,Weekend,18,29.38
+10,Longueuil,Weekday,7371,16.48
+10,Longueuil,Weekend,2357,20.61
+10,Mercier - Hochelaga-Maisonneuve,Weekday,56259,12.57
+10,Mercier - Hochelaga-Maisonneuve,Weekend,18419,13.61
+10,Mont-Royal,Weekday,3432,15.14
+10,Mont-Royal,Weekend,937,17.66
+10,Montréal-Est,Weekday,167,26.79
+10,Montréal-Est,Weekend,81,28.67
+10,Montréal-Nord,Weekday,1472,23.45
+10,Montréal-Nord,Weekend,443,28.06
+10,Outremont,Weekday,22588,13.11
+10,Outremont,Weekend,7342,13.63
+10,Pierrefonds - Roxboro,Weekday,152,25.53
+10,Pierrefonds - Roxboro,Weekend,154,32.35
+10,Rivière-des-Prairies - Pointe-aux-Trembles,Weekday,425,27.52
+10,Rivière-des-Prairies - Pointe-aux-Trembles,Weekend,189,34.99
+10,Rosemont - La Petite-Patrie,Weekday,164898,12.98
+10,Rosemont - La Petite-Patrie,Weekend,60854,13.74
+10,Saint-Eustache,Weekday,65,22.84
+10,Saint-Eustache,Weekend,29,28.33
+10,Saint-Lambert,Weekday,261,25.14
+10,Saint-Lambert,Weekend,129,35.84
+10,Saint-Laurent,Weekday,4598,17.71
+10,Saint-Laurent,Weekend,1153,19.06
+10,Saint-Léonard,Weekday,2239,19.72
+10,Saint-Léonard,Weekend,805,21.70
+10,Sainte-Julie,Weekday,97,10.03
+10,Sainte-Julie,Weekend,28,38.51
+10,Sherbrooke,Weekday,1998,13.13
+10,Sherbrooke,Weekend,807,21.58
+10,Terrebonne,Weekday,58,12.36
+10,Terrebonne,Weekend,43,28.34
+10,Verdun,Weekday,25442,12.65
+10,Verdun,Weekend,9966,16.02
+10,Ville-Marie,Weekday,320268,12.83
+10,Ville-Marie,Weekend,101157,14.78
+10,Villeray—Saint-Michel—Parc-Extension,Weekday,62762,13.65
+10,Villeray—Saint-Michel—Parc-Extension,Weekend,21396,14.52
+10,Westmount,Weekday,11490,12.86
+10,Westmount,Weekend,3252,14.10
+11,Ahuntsic-Cartierville,Weekday,6901,18.37
+11,Ahuntsic-Cartierville,Weekend,2583,20.12
+11,Anjou,Weekday,494,16.76
+11,Anjou,Weekend,186,18.81
+11,Boucherville,Weekday,18,17.06
+11,Boucherville,Weekend,18,31.08
+11,Côte-des-Neiges - Notre-Dame-de-Grâce,Weekday,21146,16.12
+11,Côte-des-Neiges - Notre-Dame-de-Grâce,Weekend,9493,16.65
+11,Deux-Montagnes,Weekday,26,7.19
+11,Deux-Montagnes,Weekend,26,20.17
+11,Lachine,Weekday,393,24.62
+11,Lachine,Weekend,229,27.28
+11,LaSalle,Weekday,1305,17.62
+11,LaSalle,Weekend,575,22.14
+11,Laval,Weekday,1176,18.95
+11,Laval,Weekend,472,23.48
+11,Le Plateau-Mont-Royal,Weekday,167197,11.04
+11,Le Plateau-Mont-Royal,Weekend,87602,11.70
+11,Le Sud-Ouest,Weekday,26695,11.98
+11,Le Sud-Ouest,Weekend,13093,14.15
+11,LÎle-Bizard - Sainte-Geneviève,Weekday,5,19.65
+11,LÎle-Bizard - Sainte-Geneviève,Weekend,3,38.77
+11,Longueuil,Weekday,1520,17.22
+11,Longueuil,Weekend,661,19.84
+11,Mercier - Hochelaga-Maisonneuve,Weekday,21178,14.02
+11,Mercier - Hochelaga-Maisonneuve,Weekend,9120,15.24
+11,Mont-Royal,Weekday,890,16.52
+11,Mont-Royal,Weekend,390,18.09
+11,Montréal-Est,Weekday,71,25.20
+11,Montréal-Est,Weekend,27,25.67
+11,Montréal-Nord,Weekday,502,25.31
+11,Montréal-Nord,Weekend,245,25.22
+11,Outremont,Weekday,8261,14.07
+11,Outremont,Weekend,3561,13.95
+11,Pierrefonds - Roxboro,Weekday,28,25.93
+11,Pierrefonds - Roxboro,Weekend,16,37.81
+11,Rivière-des-Prairies - Pointe-aux-Trembles,Weekday,180,30.12
+11,Rivière-des-Prairies - Pointe-aux-Trembles,Weekend,67,33.49
+11,Rosemont - La Petite-Patrie,Weekday,59661,13.84
+11,Rosemont - La Petite-Patrie,Weekend,31985,14.03
+11,Saint-Eustache,Weekday,17,13.66
+11,Saint-Eustache,Weekend,17,20.23
+11,Saint-Lambert,Weekday,54,22.70
+11,Saint-Lambert,Weekend,46,26.44
+11,Saint-Laurent,Weekday,1702,19.74
+11,Saint-Laurent,Weekend,621,20.79
+11,Saint-Léonard,Weekday,641,22.61
+11,Saint-Léonard,Weekend,317,22.46
+11,Sainte-Julie,Weekday,10,7.55
+11,Sainte-Julie,Weekend,4,12.80
+11,Sherbrooke,Weekday,294,12.03
+11,Sherbrooke,Weekend,181,14.43
+11,Terrebonne,Weekday,9,13.57
+11,Terrebonne,Weekend,3,29.72
+11,Verdun,Weekday,8267,12.73
+11,Verdun,Weekend,4372,14.75
+11,Ville-Marie,Weekday,132219,12.73
+11,Ville-Marie,Weekend,57219,14.10
+11,Villeray—Saint-Michel—Parc-Extension,Weekday,21170,15.13
+11,Villeray—Saint-Michel—Parc-Extension,Weekend,11326,15.87
+11,Westmount,Weekday,4065,13.30
+11,Westmount,Weekend,1656,15.08
+12,Ahuntsic-Cartierville,Weekday,757,21.58
+12,Ahuntsic-Cartierville,Weekend,96,24.81
+12,Côte-des-Neiges - Notre-Dame-de-Grâce,Weekday,2023,17.05
+12,Côte-des-Neiges - Notre-Dame-de-Grâce,Weekend,411,15.89
+12,LaSalle,Weekday,13,14.13
+12,Le Plateau-Mont-Royal,Weekday,32199,12.51
+12,Le Plateau-Mont-Royal,Weekend,8205,12.22
+12,Le Sud-Ouest,Weekday,3745,13.75
+12,Le Sud-Ouest,Weekend,841,14.54
+12,Mercier - Hochelaga-Maisonneuve,Weekday,3119,16.23
+12,Mercier - Hochelaga-Maisonneuve,Weekend,731,15.90
+12,Montréal-Est,Weekday,1,32.66
+12,Montréal-Est,Weekend,3,46.07
+12,Outremont,Weekday,1188,16.39
+12,Outremont,Weekend,229,17.48
+12,Rosemont - La Petite-Patrie,Weekday,8957,16.03
+12,Rosemont - La Petite-Patrie,Weekend,2368,15.01
+12,Verdun,Weekday,1277,11.96
+12,Verdun,Weekend,304,12.25
+12,Ville-Marie,Weekday,22878,13.73
+12,Ville-Marie,Weekend,4471,13.86
+12,Villeray—Saint-Michel—Parc-Extension,Weekday,2238,18.15
+12,Villeray—Saint-Michel—Parc-Extension,Weekend,617,17.44
+12,Westmount,Weekday,429,14.70
+12,Westmount,Weekend,69,15.18
