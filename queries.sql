@@ -629,3 +629,13 @@ FROM
 	previous
 ORDER BY
 	month_num ;
+
+    -- Concentration: each borough's share of trips
+
+SELECT start_borough, 
+COUNT (*) AS trips, 
+ROUND(COUNT (*) * 100.0/SUM(COUNT(*))  OVER() ,2) AS share_of_trips, 
+ROUND(SUM(count(*)) OVER (ORDER BY count(*) DESC)*100.0 / SUM(count(*)) OVER() ,2) AS cumulative_total
+FROM trips_clean  
+GROUP BY start_borough
+ORDER BY  trips desc;
