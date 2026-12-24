@@ -639,3 +639,88 @@ ROUND(SUM(count(*)) OVER (ORDER BY count(*) DESC)*100.0 / SUM(count(*)) OVER() ,
 FROM trips_clean  
 GROUP BY start_borough
 ORDER BY  trips desc;
+
+
+-- =====================================================================
+-- Day 10: station name standardisation
+-- =====================================================================
+-- Problem: Power BI refused the relationship fact_trips → stations because of a
+-- "duplicate" station name. PostgreSQL is case-sensitive, Power BI is not:
+-- 7 stations appear with two spellings that differ only by capitals
+-- (e.g. "Parc Jean-Drapeau (Chemin MacDonald)" vs "(Chemin Macdonald)").
+
+-- Investigation: station names that are duplicates when capitalisation is ignored
+-- Result: 7 stations, 2 spellings each
+SELECT
+    LOWER(station_name)                   AS name_lowercase,
+    COUNT(*)                              AS spellings,
+    ARRAY_AGG(DISTINCT s.station_name)    AS variations
+FROM stations s
+GROUP BY LOWER(s.station_name)
+HAVING COUNT(DISTINCT s.station_name) > 1;
+
+-- Decision: for each station, keep the spelling used by the most trips.
+-- Mapping table: every spelling → one clean name
+CREATE TABLE station_name_map AS
+WITH spelling_counts AS (
+    SELECT
+        start_station AS raw_name,
+        COUNT(*)      AS trips
+    FROM fact_trips
+    GROUP BY start_station
+),
+ranked AS (
+    SELECT
+        raw_name,
+        LOWER(raw_name) AS name_key,
+        ROW_NUMBER() OVER (
+            PARTITION BY LOWER(raw_name)
+            ORDER BY trips DESC
+        ) AS spelling_rank
+    FROM spelling_counts
+)
+SELECT
+    r.raw_name,
+    winner.raw_name AS clean_name
+FROM ranked r
+JOIN ranked winner
+  ON winner.name_key = r.name_key
+ AND winner.spelling_rank = 1;
+
+-- Check: spellings that change. Result: 7 rows, each pointing to the most-used spelling
+SELECT * FROM station_name_map WHERE raw_name <> clean_name;
+
+-- Rebuild fact_trips with clean station names
+-- (fact_trips was first created on Day 8 as a slim table for Power BI)
+-- COALESCE keeps the original name when a station isn't in the map
+DROP TABLE fact_trips;
+
+CREATE TABLE fact_trips AS
+SELECT
+    COALESCE(ms.clean_name, t.start_station)  AS start_station,
+    COALESCE(me.clean_name, t.end_station)    AS end_station,
+    t.start_time::date                        AS start_date,
+    EXTRACT(HOUR FROM t.start_time)           AS start_hour,
+    ROUND(t.duration_min, 1)                  AS duration_min
+FROM trips_clean t
+LEFT JOIN station_name_map ms ON ms.raw_name = t.start_station
+LEFT JOIN station_name_map me ON me.raw_name = t.end_station;
+
+-- Checks (all passed):
+-- 1. Row count unchanged: 13,983,671
+SELECT COUNT(*) FROM fact_trips;
+
+-- 2. No old spellings left: 0
+SELECT COUNT(*)
+FROM fact_trips
+WHERE start_station IN (SELECT raw_name FROM station_name_map WHERE raw_name <> clean_name)
+   OR end_station   IN (SELECT raw_name FROM station_name_map WHERE raw_name <> clean_name);
+
+-- 3. Parc Jean-Drapeau (Chemin MacDonald) now has one spelling: 38,046 trips
+--    (the other row, Chemin du Tour-de-l'Isle, is a different station)
+SELECT
+    start_station,
+    COUNT(*) AS trips
+FROM fact_trips
+WHERE LOWER(start_station) LIKE 'parc jean-drapeau%'
+GROUP BY start_station;
